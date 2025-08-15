@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block main %}
+  <main class="container">
+    <div class="d-flex justify-content-between mt-5 mb-5">
+      <!-- Div-1 -->
+      <div class="col-3">
+        <ul class="list-group list-group-light">
+          {% for genre in genries %}
+            <a href="{% url 'by_genre' genre.id %}" class="list-group-item px-3 border-0">{{ genre.name }}</a>
+          {% endfor %}
+        </ul>
+      </div>
+      <!-- Div-2 -->
+      <div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          {% for book in books %}
+            <div class="col">
+              <div class="card h-100">
+                <!-- If shart -->
+                {% if book.image %}
+                  <img src="{{ book.image.url }}" class="card-img-top" alt="Skyscrapers" />
+                {% else %}
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png" class="card-img-top" alt="Skyscrapers" />
+                {% endif %}
+                <div class="card-body">
+                  <a href="{% url 'detail' book.id %}"><h5 class="card-title">{{ book.title }}</h5></a>
+                  <p class="card-text">{{ book.description|truncatewords:20 }}</p>
+                </div>
+                <div class="card-footer">
+                  <small class="text-muted">{{ book.updated }}</small>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </main>
+{% endblock %}
